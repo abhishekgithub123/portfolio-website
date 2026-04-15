@@ -1,36 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Abhishek Pandey - Final Portfolio Website
 
-## Getting Started
+Mind-blowing, final-version portfolio built with Next.js featuring:
 
-First, run the development server:
+- 3D animation with `three`, `@react-three/fiber`, `@react-three/drei`
+- Stunning glassmorphism + gradient visuals
+- AI chatbot (works in fallback mode and optional real model mode)
+- Interactive project visualizations with `recharts`
+- Live GitHub contribution graph
+- Terminal-style developer introduction
+- Resume-driven profile, experience, projects, and achievements
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- Three.js
+- Recharts
+- Lucide Icons
+
+## Folder Structure
+
+```text
+abhishek-portfolio/
+├─ public/
+├─ src/
+│  ├─ app/
+│  │  ├─ api/
+│  │  │  └─ chat/
+│  │  │     └─ route.ts        # AI chatbot API (fallback + OpenRouter mode)
+│  │  ├─ globals.css           # Global styles + custom glass UI classes
+│  │  ├─ layout.tsx            # Metadata and root layout
+│  │  └─ page.tsx              # Main portfolio page
+├─ .env.example                # Environment variable template
+├─ package.json
+└─ README.md
+```
+
+## Complete Setup (From Scratch)
+
+### 1) Create Project
+
+```bash
+npx create-next-app@latest abhishek-portfolio
+cd abhishek-portfolio
+```
+
+### 2) Install Dependencies
+
+```bash
+npm install framer-motion three @react-three/fiber @react-three/drei lucide-react react-github-calendar recharts clsx
+```
+
+### 3) Add Environment Variables (Optional for Real AI)
+
+```bash
+cp .env.example .env.local
+```
+
+Set:
+
+```env
+OPENROUTER_API_KEY=your_openrouter_api_key_here
+```
+
+If this key is not set, chatbot still works using intelligent fallback responses.
+
+### 4) Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5) Code Quality + Production Check
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## Vercel Deployment (Step-by-Step)
 
-To learn more about Next.js, take a look at the following resources:
+### Option A: Vercel Dashboard (Easy)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push this project to GitHub.
+2. Go to [Vercel New Project](https://vercel.com/new).
+3. Import your GitHub repository.
+4. Framework auto-detected as Next.js.
+5. In **Environment Variables**, add:
+   - `OPENROUTER_API_KEY` (optional)
+6. Click **Deploy**.
+7. After deployment, Vercel gives live URL.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Option B: Vercel CLI
 
-## Deploy on Vercel
+Install CLI:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm i -g vercel
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Login and deploy:
+
+```bash
+vercel login
+vercel
+```
+
+For production deployment:
+
+```bash
+vercel --prod
+```
+
+## Final Customization Checklist
+
+- Update GitHub username in `src/app/page.tsx` (`GitHubCalendar username`)
+- Update LinkedIn/GitHub links in hero section
+- Add your final project/demo links if required
+- Add `OPENROUTER_API_KEY` on Vercel for real AI answers
+
+## Notes
+
+- This is intended as the final portfolio version.
+- You can keep extending content without changing architecture.
